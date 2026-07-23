@@ -39,6 +39,8 @@
 
     /* Form */
     form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 40px; margin: 20px 0 70px; }
+    .gform-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px; margin: 20px 0 70px; overflow: hidden; }
+    .gform-wrap iframe { display: block; border: none; }
     .form-section { margin-bottom: 8px; }
     .form-section > .sec-title { font-family: var(--serif); color: var(--blue); font-size: 1.4rem; margin: 34px 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--bg-alt); }
     .form-section:first-of-type > .sec-title { margin-top: 0; }
@@ -84,172 +86,12 @@
 
   <div class="container">
     <!--
-      ═══════════════ ENVOI PAR EMAIL (FormSubmit.co) ═══════════════
-      Les réponses arrivent directement sur : hipolyteperrin@orange.fr
-      ⚠️ À LA 1ʳᵉ SOUMISSION, FormSubmit t'envoie un email de confirmation :
-         clique le lien une seule fois pour activer. Ensuite tout arrive par mail.
-      (Pour masquer ton email du code source, voir les notes que je t'ai données.)
+      ═══════════════ GOOGLE FORMS ═══════════════
+      Réponses collectées automatiquement dans un Google Sheet lié au formulaire.
     -->
-    <form action="https://formsubmit.co/hipolyteperrin@orange.fr" method="POST">
-      <!-- Réglages FormSubmit -->
-      <input type="hidden" name="_subject" value="Nouveau questionnaire — HP High Performance">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <!-- Anti-spam (honeypot, laisser vide) -->
-      <input type="text" name="_honey" style="display:none">
-
-      <!-- ══════ OBJECTIFS ══════ -->
-      <div class="form-section">
-        <div class="sec-title">Tes objectifs</div>
-
-        <div class="field">
-          <label><span class="q-num">1.</span>Quel est ton objectif principal ? <span class="req">*</span></label>
-          <textarea name="1. Objectif principal" required placeholder="Ex : préparer une compétition, prendre en force, perdre du poids…"></textarea>
-        </div>
-        <div class="field">
-          <label><span class="q-num">2.</span>As-tu un objectif secondaire ?</label>
-          <textarea name="2. Objectif secondaire" placeholder="Optionnel"></textarea>
-        </div>
-      </div>
-
-      <!-- ══════ PROFIL SPORTIF ══════ -->
-      <div class="form-section">
-        <div class="sec-title">Ton profil sportif</div>
-
-        <div class="field">
-          <label><span class="q-num">3.</span>Quel sport pratiques-tu actuellement ?</label>
-          <input type="text" name="3. Sport actuel" placeholder="Ex : calisthénie, football, aucun…">
-        </div>
-        <div class="field">
-          <label><span class="q-num">4.</span>À quel niveau évolues-tu ?</label>
-          <select name="4. Niveau">
-            <option value="">— Sélectionne —</option>
-            <option>Loisir / débutant</option>
-            <option>Intermédiaire</option>
-            <option>Départemental</option>
-            <option>Régional</option>
-            <option>National</option>
-            <option>International</option>
-          </select>
-        </div>
-        <div class="field">
-          <label><span class="q-num">5.</span>Quels sports as-tu pratiqués par le passé ?</label>
-          <textarea name="5. Sports pratiques" placeholder="Liste les sports et le nombre d'années si possible"></textarea>
-        </div>
-        <div class="field">
-          <label><span class="q-num">6.</span>Quelle est ton expérience en musculation ?</label>
-          <select name="6. Experience musculation">
-            <option value="">— Sélectionne —</option>
-            <option>Aucune</option>
-            <option>Moins d'1 an</option>
-            <option>1 à 3 ans</option>
-            <option>3 à 5 ans</option>
-            <option>Plus de 5 ans</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- ══════ ENTRAÎNEMENT ══════ -->
-      <div class="form-section">
-        <div class="sec-title">Ton entraînement</div>
-
-        <div class="field">
-          <label><span class="q-num">7.</span>Quel est ton format d'entraînement actuel ?</label>
-          <textarea name="7. Format d'entrainement actuel" placeholder="Ex : full-body, split, callisthénie, cardio…"></textarea>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label><span class="q-num">8.</span>Séances par semaine ?</label>
-            <input type="number" name="8. Seances par semaine" min="0" max="21" placeholder="Ex : 4">
-          </div>
-          <div class="field">
-            <label><span class="q-num">9.</span>Durée idéale d'une séance ?</label>
-            <select name="9. Duree ideale seance">
-              <option value="">— Sélectionne —</option>
-              <option>Moins de 45 min</option>
-              <option>45 à 60 min</option>
-              <option>60 à 90 min</option>
-              <option>Plus de 90 min</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label><span class="q-num">10.</span>Y a-t-il des jours où tu ne peux pas t'entraîner ?</label>
-          <input type="text" name="10. Jours indisponibles" placeholder="Ex : le dimanche, le mercredi soir…">
-        </div>
-      </div>
-
-      <!-- ══════ MATÉRIEL & COMPÉTITION ══════ -->
-      <div class="form-section">
-        <div class="sec-title">Matériel & compétition</div>
-
-        <div class="field">
-          <label><span class="q-num">11.</span>As-tu accès à une salle de sport ?</label>
-          <span class="hint">Pas d'inquiétude, je peux totalement m'adapter si tu n'as pas accès à une salle.</span>
-          <div class="radio-group">
-            <label><input type="radio" name="11. Acces salle de sport" value="Oui"> Oui</label>
-            <label><input type="radio" name="11. Acces salle de sport" value="Non"> Non</label>
-          </div>
-        </div>
-        <div class="field">
-          <label><span class="q-num">12.</span>Si non, de quel matériel disposes-tu ?</label>
-          <textarea name="12. Materiel disponible" placeholder="Ex : barre de traction, haltères, élastiques, aucun…"></textarea>
-        </div>
-        <div class="field">
-          <label><span class="q-num">13.</span>Quelles sont tes performances actuelles en compétition ?</label>
-          <textarea name="13. Performances en competition" placeholder="Records, classements, ou « aucune » si tu débutes"></textarea>
-        </div>
-      </div>
-
-      <!-- ══════ TON PROFIL ══════ -->
-      <div class="form-section">
-        <div class="sec-title">Toi</div>
-
-        <div class="row-2">
-          <div class="field">
-            <label><span class="q-num">14.</span>Nom <span class="req">*</span></label>
-            <input type="text" name="14. Nom" required>
-          </div>
-          <div class="field">
-            <label><span class="q-num">15.</span>Prénom <span class="req">*</span></label>
-            <input type="text" name="15. Prenom" required>
-          </div>
-        </div>
-        <div class="field">
-          <label>Email <span class="req">*</span></label>
-          <span class="hint">Pour que je puisse te recontacter.</span>
-          <input type="email" name="email" required placeholder="ton@email.com">
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label><span class="q-num">16.</span>Âge</label>
-            <input type="number" name="16. Age" min="10" max="99" placeholder="ans">
-          </div>
-          <div class="field">
-            <label><span class="q-num">17.</span>Taille</label>
-            <input type="number" name="17. Taille (cm)" min="120" max="230" placeholder="cm">
-          </div>
-        </div>
-        <div class="field" style="max-width:calc(50% - 8px)">
-          <label><span class="q-num">18.</span>Poids</label>
-          <input type="number" name="18. Poids (kg)" min="30" max="200" placeholder="kg">
-        </div>
-      </div>
-
-      <!-- ══════ SANTÉ ══════ -->
-      <div class="form-section">
-        <div class="sec-title">Santé</div>
-        <div class="field">
-          <label><span class="q-num">19.</span>As-tu ou as-tu eu des blessures importantes ?</label>
-          <textarea name="19. Blessures" placeholder="Décris-les (zone, date, séquelles) ou indique « aucune »"></textarea>
-        </div>
-      </div>
-
-      <div class="submit-row">
-        <button type="submit" class="btn-primary">Envoyer mes réponses →</button>
-        <p class="privacy">Tes réponses sont envoyées directement à Hipolyte Perrin. Aucune donnée n'est partagée avec des tiers.</p>
-      </div>
-    </form>
+    <div class="gform-wrap">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSezPaElAqFWfbjo16dWpW4dl6A5uDm7CRlujuND2oEAN91Zlg/viewform?embedded=true" width="100%" height="2600" frameborder="0" marginheight="0" marginwidth="0">Chargement…</iframe>
+    </div>
   </div>
 
   <footer>
